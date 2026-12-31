@@ -1,0 +1,490 @@
+[
+  {
+    "slug": "walking",
+    "name": "Can the Headset See Your Balance?",
+    "alt": "Overlapping blue figures illustrate successive steps while walking in VR.",
+    "question": "If a headset tracks your head, how much can it tell us about your feet?",
+    "summary": "A headset captured forward walking well. Measuring step width and side-to-side stability took foot trackers.",
+    "why": "A headset is already part of a VR walking exercise. Adding trackers to someone’s feet takes time and equipment. We wanted to know when that extra setup changes what we can reliably measure.",
+    "how": "We analyzed GaitRec-VR recordings from 20 healthy adults walking in a physical lab and three virtual replicas. We used optical motion capture to approximate three tracking setups and compared their estimates with laboratory measurements. Each test held out one participant from training.",
+    "result": "Headset motion captured walking speed and step length with high agreement. The agreement for step width rose from 0.105 with the headset alone to 0.953 with foot tracking. We saw a similar pattern in an independent dataset of 117 walkers.",
+    "take": "Walking speed explained much of the apparent success in estimating forward stability. For questions about lateral balance, foot placement matters. These results use optical proxies for consumer devices. Device latency, tracking loss and performance in clinical populations still need testing.",
+    "title": "Can the Headset See Your Balance? Plane-Specific Observability of Walking Stability from the Headset to the Feet",
+    "venue": "ACM VRST",
+    "year": 2026,
+    "authors": ["Nipa Anjum", "John Quarles"],
+    "doi": "10.1145/3822517.3848744",
+    "publication": "Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology",
+    "journal": false,
+    "featured": true,
+    "resource": {
+      "label": "Conference program",
+      "url": "https://vrst.acm.org/vrst2026/program_papers/"
+    },
+    "art": "fig0",
+    "funding": "NSF grant IIS-2403411",
+    "figures": [
+      {
+        "src": "study-0-0.png",
+        "title": "From tracking to gait measures",
+        "caption": "The study compares a headset alone, a headset with controllers, and a headset with foot trackers. Each setup is evaluated against the same laboratory reference.",
+        "alt": "Three sensor configurations feed into a comparison of forward walking and lateral stability."
+      },
+      {
+        "src": "study-0-1.png",
+        "title": "What happens when tracking gets noisy?",
+        "caption": "Agreement changed little when we added up to 10 mm of positional noise per axis. This test does not simulate tracking dropouts or delays.",
+        "alt": "Line plot of agreement for six gait measures under increasing simulated positional noise."
+      }
+    ],
+    "chart": {
+      "title": "What can each setup measure?",
+      "control": "Choose a measure",
+      "options": [
+        "Step width",
+        "Lateral stability margin",
+        "Walking speed",
+        "Step length",
+        "Cadence",
+        "Forward stability margin",
+        "Step-width variability",
+        "Step-time variation"
+      ],
+      "names": [
+        "Headset only",
+        "Headset + controllers",
+        "Headset + foot trackers"
+      ],
+      "values": [
+        [0.105, 0.538, 0.953],
+        [0.068, 0.361, 0.88],
+        [0.996, 0.996, 0.996],
+        [0.919, 0.888, 0.909],
+        [0.887, 0.854, 0.887],
+        [0.896, 0.896, 0.883],
+        [0.618, 0.607, 0.869],
+        [0.038, 0.125, 0.032]
+      ],
+      "note": "Agreement with the lab reference, measured by intraclass correlation (ICC). Values closer to 1 indicate stronger agreement.",
+      "unit": "ICC",
+      "highlight": 2
+    }
+  },
+  {
+    "slug": "mi-cnn",
+    "name": "Recognizing imbalance in VR",
+    "alt": "Layers of teal waves represent synchronized sensor signals.",
+    "question": "Which signals tell us when someone is losing balance in VR?",
+    "summary": "We compared eight models and examined which body movements helped distinguish balanced and imbalanced states.",
+    "why": "When a virtual scene shifts, a person may sway or take a corrective step. We wanted to find out which sensor signals help a model recognize those changes in posture.",
+    "how": "We compared eight models using movement, muscle activity and skin conductance recorded during visual disturbances in VR. In each evaluation, we trained on all but one participant and tested on the person left out. We then used SHAP to examine which inputs influenced the decisions.",
+    "result": "Our Mamba-inspired convolutional neural network (MI-CNN) reached 96.76% accuracy across 11 held-out participants. Full-body movement contributed most to the model’s decisions. Retaining the top two-thirds of features ranked by SHAP reduced accuracy by just 1.08 percentage points, to 95.68%.",
+    "take": "This was an offline classification study with 11 healthy young adults. Recognizing an imbalanced state in these recordings is different from predicting a future fall during everyday use.",
+    "title": "Toward Postural State Classification in Immersive VR with Multimodal Data and Explainability Analysis",
+    "venue": "IEEE ISMAR",
+    "year": 2026,
+    "authors": [
+      "Nipa Anjum",
+      "Md Irfan Pavel",
+      "Robert Gonzalez Jr.",
+      "Kevin Desai",
+      "Alberto Cordova",
+      "M. Rasel Mahmud",
+      "John Quarles"
+    ],
+    "doi": "10.1109/ISMAR70079.2026.00085",
+    "publication": "2026 IEEE International Symposium on Mixed and Augmented Reality (ISMAR)",
+    "journal": false,
+    "featured": true,
+    "code": "https://github.com/NipaAnjum/MI-CNN",
+    "art": "fig1",
+    "funding": "NSF grant IIS-2403411",
+    "figures": [
+      {
+        "src": "study-1-0.png",
+        "title": "Inside MI-CNN",
+        "caption": "A gated convolution processes movement over time. After four blocks, the model pools the sequence and assigns a balanced or imbalanced label.",
+        "alt": "Input projection, four Mamba-inspired blocks, global pooling and a two-class prediction layer."
+      },
+      {
+        "src": "study-1-1.png",
+        "title": "Which sensors influenced the model?",
+        "caption": "We compared the same number of features from each sensor group. Xsens movement features contributed most, followed by Shimmer signals. Muscle activity features had a smaller influence.",
+        "alt": "SHAP comparison of Xsens, Shimmer and electromyography features."
+      }
+    ],
+    "chart": {
+      "title": "How did the eight models compare?",
+      "control": "Choose a metric",
+      "options": ["Accuracy", "F1 score", "ROC AUC", "Precision", "Recall"],
+      "names": [
+        "MI-CNN",
+        "TCN",
+        "CNN-LSTM",
+        "Extra Trees",
+        "XGBoost",
+        "LightGBM",
+        "Random Forest",
+        "Logistic regression"
+      ],
+      "values": [
+        [0.968, 0.935, 0.935, 0.862, 0.86, 0.821, 0.797, 0.654],
+        [0.968, 0.935, 0.935, 0.86, 0.859, 0.819, 0.794, 0.627],
+        [0.996, 0.979, 0.984, 0.948, 0.945, 0.908, 0.866, 0.763],
+        [0.969, 0.937, 0.937, 0.877, 0.872, 0.836, 0.811, 0.703],
+        [0.968, 0.935, 0.935, 0.862, 0.86, 0.821, 0.797, 0.654]
+      ],
+      "note": "Mean scores from 11 leave-one-participant-out folds, rounded to three decimals as in the paper. Higher scores are better.",
+      "unit": "Score",
+      "highlight": 0
+    }
+  },
+  {
+    "slug": "egobalanceformer",
+    "name": "EgoBalanceFormer",
+    "alt": "A VR headset beside a three-dimensional body pose.",
+    "question": "What can a first-person camera add to head tracking?",
+    "summary": "We combined first-person body pose with headset motion to estimate how pressure shifts under the feet.",
+    "why": "A person can bend their knees or shift weight between their feet while their head barely moves. A camera on the headset offers another way to observe those movements.",
+    "how": "We studied 18 people playing Song Beater while standing on a balance board. A headset-mounted camera captured the body from the player’s perspective. EgoBalanceFormer combined 11 frames of pose, body rotation, center-of-mass motion and headset tracking to estimate the center of pressure, the point where the net ground reaction force acts under the feet.",
+    "result": "Adding body pose improved estimates across all three distance thresholds. In 10-fold evaluation with participants kept separate, 87.05% of predictions fell within 3 cm of the measured center of pressure, up from 83.52% using only headset motion.",
+    "take": "The camera can supply information about the lower body that head motion misses. The evaluation focused on a standing game, leaving open how well the approach transfers to other activities.",
+    "title": "EgoBalanceFormer: Predicting Human Balance from Egocentric Pose and VR-Native Motion",
+    "venue": "IEEE TVCG",
+    "year": 2026,
+    "authors": [
+      "Md Mushfiqur Azam",
+      "Nipa Anjum",
+      "John Quarles",
+      "Kevin Desai"
+    ],
+    "doi": "10.1109/TVCG.2026.3748830",
+    "publication": "IEEE Transactions on Visualization and Computer Graphics",
+    "journal": true,
+    "featured": true,
+    "resource": {
+      "label": "VIR Lab project",
+      "url": "https://utsa-virlab.github.io/EgoBalanceFormer/"
+    },
+    "art": "fig2",
+    "funding": "NSF grants 2316240 and 2403411",
+    "figures": [
+      {
+        "src": "study-2-0.png",
+        "title": "From first-person video to pressure estimates",
+        "caption": "The model uses body pose to connect information across motion signals. The balance board supplies reference measurements during training and evaluation.",
+        "alt": "EgoBalanceFormer encodes pose, center of mass, rotation and headset motion, then decodes the center of pressure."
+      },
+      {
+        "src": "study-2-1.png",
+        "title": "Following a player’s sway",
+        "caption": "The predicted trajectory follows the larger shifts in pressure. Some fast changes in the measured signal are smoothed out.",
+        "alt": "Two traces overlay predicted and measured center of pressure along the X and Y axes."
+      }
+    ],
+    "chart": {
+      "title": "How close were the predictions?",
+      "control": "Distance from measured center of pressure",
+      "options": ["Within 3 cm", "Within 2 cm", "Within 1 cm"],
+      "names": [
+        "Pose + headset",
+        "Headset only",
+        "GRU",
+        "CNN-LSTM",
+        "LSTM",
+        "XGBoost"
+      ],
+      "values": [
+        [87.05, 83.52, 81.53, 81.44, 80.77, 70.75],
+        [68.37, 64.37, 61.31, 61.23, 61.07, 52.57],
+        [31.57, 27.07, 25.03, 25.47, 25.04, 20.41]
+      ],
+      "note": "Percentage of predictions inside the selected distance. The first two rows compare the same architecture with and without pose. The other models use headset motion.",
+      "unit": "%",
+      "highlight": 0
+    }
+  },
+  {
+    "slug": "balance-ms",
+    "name": "Balance strategies in multiple sclerosis",
+    "alt": "A pair of pressure footprints and a center-of-pressure trace on a balance plate.",
+    "question": "Can two people have similar balance scores and move differently?",
+    "summary": "We looked at how people with and without multiple sclerosis use head and hand movements to maintain balance.",
+    "why": "A single score can summarize balance, but it can hide differences in how people move. We wanted to examine those patterns alongside the score.",
+    "how": "We analyzed 45-second windows of gameplay from 37 participants, including 15 with multiple sclerosis (MS). We combined four measures of sway into a balance score, then used head and controller movement to predict it. We also examined patterns in how people moved their heads and hands after accounting for the overall score.",
+    "result": "CatBoost gave the strongest predictions. Its participant-level R² was 0.715, compared with 0.388 for individual time windows. We also identified two exploratory motion patterns, one with a stronger head contribution and another with a greater relative hand contribution.",
+    "take": "The head-dominant pattern appeared more often in individual windows from participants with MS. When we compared people, the group difference was not statistically significant (p = 0.238). Overlapping windows from one player cannot be treated as independent people.",
+    "title": "Predicting Balance Ability and Explaining Control Strategies from VR Motion Sensors: An Interpretable CoP-Derived Balance Score Approach for Multiple Sclerosis",
+    "venue": "ACM ASSETS",
+    "year": 2026,
+    "authors": [
+      "Md Irfan Pavel",
+      "Nipa Anjum",
+      "Alberto Cordova",
+      "John Quarles",
+      "M. Rasel Mahmud"
+    ],
+    "doi": "10.1145/3797867.3828977",
+    "publication": "Proceedings of the 28th International ACM SIGACCESS Conference on Computers and Accessibility",
+    "journal": false,
+    "featured": true,
+    "resource": {
+      "label": "Study abstract",
+      "url": "https://hcirxiv.org/2026.assets.7/"
+    },
+    "art": "fig3",
+    "funding": "NSF grant IIS-2403411",
+    "figures": [
+      {
+        "src": "study-3-0.png",
+        "title": "Building a balance score",
+        "caption": "The score combines sway velocity, spread, ellipse area and centroid frequency. Velocity and spread were strongly related. Frequency added distinct information.",
+        "alt": "Correlation matrix for the four sway measures that make up the balance score."
+      },
+      {
+        "src": "study-3-1.png",
+        "title": "How often did the head dominate?",
+        "caption": "Each point represents one person. The distributions overlap, and the participant-level comparison did not establish a group difference.",
+        "alt": "Box plots and individual points show the share of head-dominant windows for people with and without MS."
+      }
+    ],
+    "chart": {
+      "title": "Predicting the balance score",
+      "control": "Compare models by",
+      "options": [
+        "Participant R²",
+        "Window R²",
+        "Participant Pearson r",
+        "Participant Spearman ρ"
+      ],
+      "names": [
+        "CatBoost",
+        "LightGBM",
+        "ElasticNetCV",
+        "TabNet",
+        "TCN",
+        "BiLSTM",
+        "InceptionTime"
+      ],
+      "values": [
+        [0.715, 0.714, 0.71, 0.684, 0.335, 0.307, 0.218],
+        [0.388, 0.377, 0.371, 0.21, 0.04, 0.057, 0.004],
+        [0.867, 0.856, 0.845, 0.832, 0.595, 0.581, 0.543],
+        [0.838, 0.836, 0.731, 0.744, 0.577, 0.557, 0.538]
+      ],
+      "note": "Windows capture 45 seconds of play. Participant results combine predictions across windows for each person. The first four models use 34 engineered features. The others use raw sequences.",
+      "unit": "Score",
+      "highlight": 0
+    }
+  },
+  {
+    "slug": "acne-classification",
+    "name": "Classifying acne from skin images",
+    "summary": "Two convolutional networks learn complementary image features for acne classification.",
+    "question": "Can two networks learn different clues from the same skin image?",
+    "why": "Small lesions can be difficult to separate from the surrounding skin. Lighting and image quality make the task harder.",
+    "how": "We adjusted local and global contrast, smoothed noise and augmented the training images. Two convolutional networks extracted features in parallel. A separate module combined them before classification.",
+    "result": "The dual network reached 97.53% accuracy on the study dataset. We compared it with three traditional machine learning classifiers and five pretrained networks.",
+    "take": "The findings describe performance on the images used in this study. Testing across other cameras, lighting conditions and populations would help establish how well the model transfers.",
+    "title": "Acne Vulgaris Detection and Classification: A Dual Integrated Deep CNN Model",
+    "venue": "Informatica",
+    "year": 2023,
+    "authors": [
+      "Md Baharul Islam",
+      "Masum Shah Junayed",
+      "Arezoo Sadeghzadeh",
+      "Nipa Anjum",
+      "Afsana Ahsan Jeny",
+      "A. F. M. Shahen Shah"
+    ],
+    "doi": "10.31449/inf.v47i4.4384",
+    "publication": "Informatica",
+    "journal": true,
+    "featured": false,
+    "resource": {
+      "label": "Open PDF",
+      "url": "https://www.informatica.si/index.php/informatica/article/download/4384/2578"
+    },
+    "table": {
+      "title": "Acne classification",
+      "note": "Accuracy with five convolutional blocks in each feature extractor.",
+      "cols": ["Optimizer", "Accuracy"],
+      "rows": [
+        ["SGD", "96.71%"],
+        ["Adam", "97.53%"]
+      ]
+    }
+  },
+  {
+    "slug": "brain-ct",
+    "name": "Detecting hemorrhage in brain CT images",
+    "summary": "A compact convolutional network for binary classification of brain CT images.",
+    "question": "How well can a small network classify CT images compared with larger pretrained models?",
+    "why": "Large image classifiers can have many more parameters than a single task requires. We explored whether a smaller model could recognize hemorrhage in head CT images.",
+    "how": "We compared custom convolutional networks with pretrained architectures including VGG16, VGG19 and InceptionV3. The task was to classify each image as showing hemorrhage or no hemorrhage.",
+    "result": "The proposed network reached 96.67% accuracy, 97.08% sensitivity and 96.25% specificity. It performed best among the custom networks we evaluated.",
+    "take": "This model assigns an image-level label. In our related segmentation study, we examined where the bleeding appears within an image.",
+    "title": "Classification of Brain Hemorrhage Using Deep Learning from CT Scan Images",
+    "venue": "ICICTD",
+    "year": 2023,
+    "authors": ["Nipa Anjum", "Abu Noman Md Sakib", "Sk Md Masudul Ahsan"],
+    "doi": "10.1007/978-981-19-7528-8_15",
+    "publication": "Information and Communication Technology for Development",
+    "journal": false,
+    "featured": false,
+    "resource": {
+      "label": "Author PDF",
+      "url": "https://anmspro.github.io/assets/pdf/papers/Classification%20of%20Brain%20Hemorrhage%20Using%20Deep%20Learning%20from%20CT%20Scan%20Images.pdf"
+    },
+    "code": "https://github.com/anmspro/Classification-of-Brain-Hemorrhage-Using-Deep-Learning-from-CT-Scan-Images",
+    "table": {
+      "title": "CT image classification",
+      "note": "Performance of the proposed network.",
+      "cols": ["Measure", "Result"],
+      "rows": [
+        ["Accuracy", "96.67%"],
+        ["Sensitivity", "97.08%"],
+        ["Specificity", "96.25%"]
+      ]
+    }
+  },
+  {
+    "slug": "hemorrhage-segmentation",
+    "name": "Mapping hemorrhage in brain CT images",
+    "summary": "Comparing U-Net and U-Net++ for locating areas of bleeding in brain CT images.",
+    "question": "How closely can a model trace the area of bleeding on a CT image?",
+    "why": "An image-level label tells us whether a scan shows bleeding. To study its location and extent, we need a boundary around the affected region.",
+    "how": "We annotated hemorrhagic regions that were clearly distinguishable. We applied conventional image augmentation and nonlinear transformations, including twirl and spherical distortions, and compared two segmentation networks.",
+    "result": "In the reported experiment, U-Net reached 84.33% intersection over union and a Dice score of 91.34%. Both measures compare the model’s mask with a human annotation.",
+    "take": "The gap between the two networks was substantial under these training conditions. The choice of clearly visible regions also limits what the study tells us about subtle cases.",
+    "title": "Segmentation of Hemorrhagic Areas in Human Brain from CT Scan Images",
+    "venue": "IEEE STI",
+    "year": 2022,
+    "authors": ["Abu Noman Md Sakib", "Nipa Anjum", "Sk Md Masudul Ahsan"],
+    "doi": "10.1109/STI56238.2022.10103333",
+    "publication": "2022 4th International Conference on Sustainable Technologies for Industry 4.0 (STI)",
+    "journal": false,
+    "featured": false,
+    "resource": {
+      "label": "Author PDF",
+      "url": "https://anmspro.github.io/assets/pdf/papers/Segmentation%20of%20Hemorrhagic%20Areas%20in%20Human%20Brain%20from%20CT%20Scan%20Images.pdf"
+    },
+    "code": "https://github.com/anmspro/Segmentation-of-Hemorrhagic-Areas-in-Human-Brain-from-CT-Scan-Images",
+    "table": {
+      "title": "Overlap with the annotations",
+      "note": "Higher overlap indicates closer agreement.",
+      "cols": ["Model", "IoU", "Dice"],
+      "rows": [
+        ["U-Net", "84.33%", "91.34%"],
+        ["U-Net++", "17.06%", "28.27%"]
+      ]
+    }
+  },
+  {
+    "slug": "acne-segmentation",
+    "name": "Segmenting acne with a transformer",
+    "summary": "A hybrid encoder combines fine texture and wider spatial context to segment acne lesions.",
+    "question": "How can a network keep track of both a small lesion and the skin around it?",
+    "why": "Marking individual lesions in a photograph takes time. A segmentation model has to locate small details while accounting for the rest of the image.",
+    "how": "We paired a convolutional encoder for local features with a transformer for wider context. A feature versatile block connected both streams to a decoder through skip connections.",
+    "result": "The hybrid model outperformed the comparison methods in the segmentation experiments reported in the paper. The decoder also supported classification of acne types.",
+    "take": "The design offers a way to combine local detail and wider context in a single model. The comparison applies to the methods and images evaluated in the study.",
+    "title": "A Transformer-Based Versatile Network for Acne Vulgaris Segmentation",
+    "venue": "IEEE ASYU",
+    "year": 2022,
+    "authors": ["Masum Shah Junayed", "Md Baharul Islam", "Nipa Anjum"],
+    "doi": "10.1109/ASYU56188.2022.9925323",
+    "publication": "2022 Innovations in Intelligent Systems and Applications Conference (ASYU)",
+    "journal": false,
+    "featured": false,
+    "resource": {
+      "label": "Study abstract",
+      "url": "https://research.bau.edu.tr/en/publications/a-transformer-based-versatile-network-for-acne-vulgaris-segmentat-2/"
+    },
+    "table": {
+      "title": "Network design",
+      "note": "The two encoders process the image in parallel.",
+      "cols": ["Component", "Role"],
+      "rows": [
+        ["CNN", "Local texture"],
+        ["Transformer", "Wider context"],
+        ["Feature block", "Combines features"],
+        ["Decoder", "Maps lesions"]
+      ]
+    }
+  },
+  {
+    "slug": "skin-cancer",
+    "name": "Skin cancer image classification",
+    "summary": "Evaluating how image augmentation changes performance across three convolutional networks.",
+    "question": "How much does image augmentation change classification accuracy?",
+    "why": "Collecting enough images for each category is a challenge in medical imaging. We studied how added variation in training images affected a four-class classifier.",
+    "how": "We trained a custom convolutional network and compared it with GoogLeNet and MobileNet. We measured performance with and without augmentation and also evaluated the model across five folds.",
+    "result": "The proposed model reached 87.36% accuracy without augmentation and 95.98% with augmentation in the direct comparison. The separate five-fold evaluation averaged 93.50% accuracy.",
+    "take": "The fold-to-fold variation makes the evaluation protocol important. The augmented result and the cross-validation average describe different experiments.",
+    "title": "A Deep CNN Model for Skin Cancer Detection and Classification",
+    "venue": "WSCG",
+    "year": 2021,
+    "authors": [
+      "Masum Shah Junayed",
+      "Nipa Anjum",
+      "Abu Noman Md Sakib",
+      "Md Baharul Islam"
+    ],
+    "doi": "10.24132/CSRN.2021.3101.8",
+    "publication": "Computer Science Research Notes",
+    "journal": false,
+    "featured": false,
+    "resource": {
+      "label": "Author PDF",
+      "url": "https://anmspro.github.io/assets/pdf/papers/A%20Deep%20CNN%20Model%20for%20Skin%20Cancer%20Detection%20and%20Classification.pdf"
+    },
+    "table": {
+      "title": "Classification accuracy",
+      "note": "Model comparison with and without data augmentation.",
+      "cols": ["Network", "Without", "With"],
+      "rows": [
+        ["GoogLeNet", "84.66%", "94.21%"],
+        ["MobileNet", "85.48%", "94.85%"],
+        ["Proposed CNN", "87.36%", "95.98%"]
+      ]
+    }
+  },
+  {
+    "slug": "eczemanet",
+    "name": "EczemaNet",
+    "summary": "A convolutional network for distinguishing five types of eczema in images.",
+    "question": "Can a classifier distinguish skin conditions with similar visual features?",
+    "why": "Several types of eczema look alike in photographs. Our study explored whether a neural network could distinguish five categories using the images we collected.",
+    "how": "We trained a deep convolutional neural network, used image transformations to add variation, and included batch normalization and dropout to reduce overfitting.",
+    "result": "EczemaNet reached 96.2% accuracy on the study dataset for the five-class task.",
+    "take": "The result describes classification within this dataset. The study did not establish how the model would perform in routine clinical care.",
+    "title": "EczemaNet: A Deep CNN-based Eczema Diseases Classification",
+    "venue": "IEEE IPAS",
+    "year": 2020,
+    "authors": [
+      "Masum Shah Junayed",
+      "Abu Noman Md Sakib",
+      "Nipa Anjum",
+      "Md Baharul Islam",
+      "Afsana Ahsan Jeny"
+    ],
+    "doi": "10.1109/IPAS50080.2020.9334929",
+    "publication": "2020 IEEE 4th International Conference on Image Processing, Applications and Systems (IPAS)",
+    "journal": false,
+    "featured": false,
+    "resource": {
+      "label": "Author PDF",
+      "url": "https://anmspro.github.io/assets/pdf/papers/EczemaNet-%20A%20Deep%20CNN-based%20Eczema%20Diseases%20Classification.pdf"
+    },
+    "table": {
+      "title": "Five-class classification",
+      "note": "Image classification on the collected dataset.",
+      "cols": ["Measure", "Result"],
+      "rows": [
+        ["Eczema classes", "5"],
+        ["Accuracy", "96.2%"]
+      ]
+    }
+  }
+]

@@ -1,0 +1,456 @@
+@media (max-width: 1120px) {
+  .wrap {
+    width: 90%;
+  }
+  .bar {
+    gap: 24px;
+  }
+  #navigation {
+    gap: 22px;
+  }
+  .intro {
+    grid-template-columns: 52% 48%;
+  }
+  .portrait {
+    width: 120%;
+    margin-left: -8%;
+  }
+  .gallery {
+    gap: 16px;
+  }
+  .caption {
+    padding: 17px 15px 21px;
+  }
+  .timeline,
+  .press {
+    gap: 30px;
+  }
+  .bio .cta {
+    gap: 16px;
+  }
+  .cta .social {
+    padding-left: 12px;
+    gap: 3px;
+  }
+}
+@media (max-width: 965px) {
+  :root {
+    --head: 68px;
+  }
+  .menu {
+    display: inline-flex;
+  }
+  #navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--edge);
+    box-shadow: 0 20px 28px #03081620;
+  }
+  #navigation.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 5% 22px;
+    animation: rise 0.25s var(--ease);
+  }
+  #navigation a:after {
+    display: none;
+  }
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .caption {
+    padding: 23px;
+  }
+  .bio h1 {
+    font-size: 8vw;
+  }
+  .bio .cta {
+    gap: 12px;
+  }
+  .bio .btn {
+    padding: 12px 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .cta .social {
+    padding-left: 8px;
+    gap: 0;
+  }
+  .social a {
+    min-width: 38px;
+  }
+  .paper {
+    grid-template-columns: 21% 1fr;
+  }
+  .timeline,
+  .press {
+    gap: 22px;
+  }
+  .section-head {
+    flex-wrap: wrap;
+  }
+  .reading {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 740px;
+  }
+  aside {
+    display: none;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--accent);
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 20px;
+  }
+  .jump a {
+    padding: 6px 0;
+  }
+  .jump a:hover {
+    text-decoration: underline;
+  }
+  .reading {
+    row-gap: 0;
+  }
+  .overview {
+    grid-template-columns: 52% 44%;
+  }
+  .table table {
+    font-size: 14px;
+  }
+  .actions .btn {
+    padding: 10px 13px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --head: 64px;
+    --radius: 15px;
+  }
+  .wrap {
+    width: 89%;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 19px;
+  }
+  .mark {
+    width: 33px;
+    height: 33px;
+  }
+  .utility {
+    gap: 8px;
+  }
+  .cv {
+    font-size: 14px;
+    gap: 7px;
+    padding: 7px 13px;
+    min-height: 38px;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .square {
+    width: 38px;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    padding-block: 44px 28px;
+  }
+  .hero {
+    background: radial-gradient(
+      ellipse 84% 36% at 50% 80%,
+      color-mix(in srgb, var(--grid) 8%, transparent),
+      transparent
+    );
+  }
+  .bio {
+    width: 100%;
+  }
+  .bio h1 {
+    font-size: clamp(48px, 14.4vw, 85px);
+    margin: 14px 0;
+  }
+  .bio .role {
+    font-size: clamp(18px, 5.1vw, 23px);
+  }
+  .kicker {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .kicker:before {
+    width: 24px;
+  }
+  .university {
+    font-size: clamp(15px, 4.2vw, 19px);
+  }
+  .bio .summary {
+    font-size: 16.5px;
+    max-width: none;
+    width: 100%;
+    margin: 18px 0 24px;
+    line-height: 1.6;
+  }
+  .portrait {
+    margin: 32px 0 0;
+    width: min(114%, 530px);
+  }
+  .motion-control {
+    right: 7%;
+  }
+  .section {
+    padding-block: 48px;
+  }
+  .section-head {
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .section-head .link {
+    font-size: 14px;
+    min-height: 30px;
+  }
+  .featured .section-head {
+    gap: 10px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+  .filters label {
+    flex: 1;
+    min-width: 150px;
+  }
+  .filters input {
+    width: 100%;
+    font-size: 16px;
+  }
+  .filters label,
+  .filters select {
+    padding: 10px;
+  }
+  .paper {
+    display: block;
+    padding-block: 24px;
+  }
+  .paper-meta {
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+  .paper-meta span {
+    display: inline;
+    margin-right: 7px;
+  }
+  .authors {
+    font-size: 15px;
+  }
+  .tools {
+    gap: 18px;
+  }
+  .tabs {
+    gap: 2px;
+    padding: 4px;
+  }
+  .tabs button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .timeline,
+  .press {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .timeline {
+    min-height: 0;
+    margin-top: 30px;
+  }
+  .timeline article {
+    padding-top: 18px;
+  }
+  .footer-top {
+    padding-block: 46px;
+    gap: 26px;
+  }
+  .with-labels {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 5px 26px;
+  }
+  .with-labels a {
+    justify-content: start;
+  }
+  .footer-bottom,
+  .footer-bottom a {
+    font-size: 13px;
+  }
+  .back {
+    margin: 16px 0 22px;
+  }
+  .overview {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 27px;
+    padding-bottom: 34px;
+  }
+  .overview h1 {
+    font-size: clamp(36px, 9vw, 52px);
+  }
+  .overview .authors {
+    font-size: 16px;
+  }
+  .overview .panel {
+    width: 100%;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .reading {
+    padding-block: 38px;
+  }
+  .article {
+    font-size: 17px;
+  }
+  .article section + section {
+    margin-top: 32px;
+  }
+  .article h2 {
+    font-size: 26px;
+  }
+  .article h3 {
+    font-size: 20px;
+  }
+  .plot-row {
+    grid-template-columns: 35% 1fr 55px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .plot select {
+    width: 100%;
+    font-size: 16px;
+  }
+  .plot-row div {
+    height: 12px;
+  }
+  .original .enlarge {
+    padding: 4px;
+  }
+  .modal {
+    padding: 16px;
+  }
+  .modal h2 {
+    font-size: 20px;
+  }
+  .citation pre {
+    font-size: 12px;
+    padding: 14px;
+  }
+  .next-paper strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 570px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .caption {
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: 22px;
+  }
+  .featured {
+    padding-top: 34px;
+  }
+  .featured .section-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .bio .cta {
+    justify-content: space-between;
+    max-width: 365px;
+  }
+}
+@media (max-width: 395px) {
+  .wrap {
+    width: 90%;
+  }
+  .mark {
+    width: 29px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .utility {
+    gap: 3px;
+  }
+  .bio .btn {
+    font-size: 13.5px;
+    padding-inline: 12px;
+    gap: 7px;
+  }
+  .cta .social {
+    padding: 0;
+  }
+  .cta .social:before {
+    display: none;
+  }
+  .social a {
+    min-width: 34px;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tabs button {
+    font-size: clamp(11.5px, 3.38vw, 13px);
+    padding-inline: 4px;
+    flex: 1 0 auto;
+  }
+  .tools {
+    gap: 12px;
+  }
+  .tools a,
+  .tools button {
+    font-size: 14px;
+  }
+  .table table,
+  .table thead th,
+  .plot-row {
+    font-size: 12px;
+  }
+  .panel {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

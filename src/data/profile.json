@@ -1,0 +1,76 @@
+{
+  "name": "Nipa Anjum",
+  "base": "https://nipaanjum.github.io/",
+  "email": "nipa.anjum@utsa.edu",
+  "scholar": "https://scholar.google.com/citations?user=FZ0nAcUAAAAJ&hl=en",
+  "github": "https://github.com/NipaAnjum",
+  "linkedin": "https://www.linkedin.com/in/nipa-anjum",
+  "advisor": "https://provost.utsa.edu/news/2025/04/story/john-quarles-faculty-profile.html",
+  "orcid": "0000-0003-2502-4415",
+  "press": [
+    {
+      "publication": "Sombrilla Magazine",
+      "title": "Striking Balance",
+      "url": "https://sombrilla.utsa.edu/striking-balance/"
+    },
+    {
+      "publication": "UTSA AI Consortium",
+      "title": "UTSA research shaping future of accessible virtual reality",
+      "url": "https://ai.utsa.edu/utsa-research-shaping-future-of-accessible-virtual-reality/"
+    }
+  ],
+  "career": [
+    {
+      "date": "2025 – Present",
+      "title": "Graduate Research Assistant",
+      "at": "The University of Texas at San Antonio",
+      "body": "I combine headset tracking, balance board measurements and motion capture to study movement in VR. In January 2026 I became a Graduate Research Assistant II."
+    },
+    {
+      "date": "2024",
+      "title": "Graduate Teaching Assistant",
+      "at": "The University of Texas at San Antonio",
+      "body": "I led computer science labs, held office hours and evaluated student work."
+    },
+    {
+      "date": "2023 – 2024",
+      "title": "Lecturer in Computer Science and Engineering",
+      "at": "Uttara University and University of Asia Pacific · Dhaka, Bangladesh",
+      "body": "I taught programming at Uttara University, then taught algorithms and supervised undergraduate research at the University of Asia Pacific."
+    }
+  ],
+  "education": [
+    {
+      "date": "2024 – Present",
+      "title": "Ph.D. in Computer Science",
+      "at": "The University of Texas at San Antonio",
+      "body": "My doctoral research focuses on virtual reality, accessibility and human balance. My advisor is Dr. John Quarles."
+    },
+    {
+      "date": "2017 – 2023",
+      "title": "B.Sc. in Computer Science and Engineering",
+      "at": "Khulna University of Engineering & Technology · Bangladesh",
+      "body": "Dean’s Academic Award, 2018–2020."
+    }
+  ],
+  "highlights": [
+    {
+      "date": "CHI 2027",
+      "title": "Special Recognition for Outstanding Reviews",
+      "at": "ACM Conference on Human Factors in Computing Systems",
+      "body": "Recognized by the associate chairs for a peer review."
+    },
+    {
+      "date": "November 2026",
+      "title": "ACM VRST · Sendai, Japan",
+      "at": "Oral presentation",
+      "body": "I presented our study on how well head and foot tracking capture walking stability."
+    },
+    {
+      "date": "October 2026",
+      "title": "IEEE ISMAR · Bari, Italy",
+      "at": "Oral presentation and student volunteer",
+      "body": "I presented MI-CNN with support from a UTSA Graduate School Academic Travel Award."
+    }
+  ]
+}
